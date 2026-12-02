@@ -802,11 +802,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796144060,
-        "narHash": "sha256-CAOGUgpJ5IMQelY0TA8vwsRA+39/z6Txc6LKgZSpiPw=",
+        "lastModified": 1796162992,
+        "narHash": "sha256-YbKhFnCFNppUsUvTa342ajMFQ0Q5HKtu6d2Q4K1iJtE=",
         "owner": "mrkkrp",
         "repo": "tilia",
-        "rev": "7cc0ab322a55d68f8ff3c1941a3e2dee786c43a6",
+        "rev": "fd30002c5fe59b6878323f90b82f18ab34bb5a01",
         "type": "github"
       },
       "original": {
