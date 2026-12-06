@@ -783,25 +783,6 @@ Useful when doing screen-sharing."
 
 (use-package mk-text
   :demand
-  :commands
-  (mk-transpose-line-down
-   mk-transpose-line-up
-   mk-duplicate-line
-   mk-mark-command
-   mk-smart-indent
-   mk-eat-indent
-   mk-join-lines
-   mk-copy-rest-of-line
-   mk-copy-buffer
-   mk-yark-primary
-   mk-narrow-to-region
-   mk-add-to-beginning-of-lines
-   mk-add-to-end-of-lines
-   mk-remove-from-beginnig-of-lines
-   mk-remove-from-end-of-lines
-   mk-sort-lines
-   mk-increase-indentation
-   mk-decrease-indentation)
   :bind
   ("C-SPC" . mk-mark-command)
   ("C-r" . mk-smart-indent)
@@ -1021,14 +1002,6 @@ The search is performed recursively, including hidden files."
 
 (use-package smartparens
   :demand
-  :commands
-  (sp-backward-kill-sexp
-   sp-backward-sexp
-   sp-kill-sexp
-   sp-forward-sexp
-   sp-select-next-thing
-   sp-kill-hybrid-sexp
-   sp-add-to-previous-sexp)
   :init
   (setq
    sp-highlight-pair-overlay nil
@@ -1223,8 +1196,7 @@ The search is performed recursively, including hidden files."
    ("z" . mk-ztree-dir)))
 
 (use-package zygospore
-  :demand
-  :commands (zygospore-toggle-delete-other-windows))
+  :demand)
 
 (use-package zzz-to-char
   :bind
