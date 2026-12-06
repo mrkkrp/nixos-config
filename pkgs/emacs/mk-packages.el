@@ -334,12 +334,15 @@ exit."
     (when (or arg (yes-or-no-p "Exit Emacs?"))
       (save-buffers-kill-emacs)))
 
-  :config
-  (advice-add 'revert-buffer :filter-args (lambda (&rest _rest) (list nil t)))
+  (defun mk-revert-buffer ()
+    "Revert the current buffer without asking for confirmation."
+    (interactive)
+    (revert-buffer nil t))
+
   :bind
   ("<f12>" . mk-exit-emacs)
   ("<next> a s" . write-file)
-  ("<next> r r" . revert-buffer)
+  ("<next> r r" . mk-revert-buffer)
   :hook
   ((before-save . mk-whitespace-cleanup)))
 
