@@ -651,15 +651,6 @@ Useful when doing screen-sharing."
   :config
   (minibuffer-electric-default-mode 1))
 
-(use-package minions
-  :demand
-  :init
-  (setq
-   mode-line-modes-delimiters nil
-   minions-prominent-modes '(modalka-mode))
-  :config
-  (minions-mode 1))
-
 (use-package modalka
   :after (mk-text mk-utils zygospore)
   :init

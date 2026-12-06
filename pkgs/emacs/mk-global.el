@@ -28,6 +28,8 @@
  inhibit-startup-screen t
  initial-scratch-message (concat ";; Emacs " emacs-version " -*- lexical-binding: t; -*-\n\n")
  major-mode 'text-mode
+ mode-line-collapse-minor-modes '(not modalka-mode)
+ mode-line-modes-delimiters nil
  resize-mini-windows t
  ring-bell-function 'ignore
  scroll-margin 3
