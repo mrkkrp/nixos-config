@@ -51,7 +51,6 @@ let
       markdown-mode
       minions
       modalka
-      mustache-mode
       nix-ts-mode
       (nushell-ts-mode epkgs)
       orderless
