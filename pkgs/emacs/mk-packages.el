@@ -786,7 +786,6 @@ Useful when doing screen-sharing."
    (haskell-cabal-mode . modalka-mode)
    (help-mode . modalka-mode)
    (Info-mode . modalka-mode)
-   (mustache-mode . modalka-mode)
    (prog-mode . modalka-mode)
    (proof-mode . modalka-mode)
    (text-mode . mk-modalka-mode-no-git-commit)
