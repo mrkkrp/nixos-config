@@ -84,9 +84,8 @@
 
 (defalias 'display-startup-echo-area-message (mk-iwrap 'mk-show-date))
 
-(advice-add 'process-kill-buffer-query-function
-            :override
-            (lambda (&rest _rest) (list t)))
+(remove-hook 'kill-buffer-query-functions
+             #'process-kill-buffer-query-function)
 
 (tool-bar-mode 0)
 (menu-bar-mode 0)
