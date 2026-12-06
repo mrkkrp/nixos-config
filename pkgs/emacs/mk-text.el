@@ -31,6 +31,13 @@ before target non-white space character."
           (1- (point))
         this-end))))
 
+(defun mk-block-line-p (indent)
+  "Return non-NIL if the current line is non-blank and indented by INDENT."
+  (save-excursion
+    (beginning-of-line)
+    (and (not (looking-at-p "[[:blank:]]*$"))
+         (= (current-indentation) indent))))
+
 (defun mk-with-smart-region (action)
   "Automatically detect the relevant block of lines and invoke ACTION on it.
 
@@ -47,30 +54,18 @@ be used as a delta to the column of the point."
           (cons (min (point) (mark))
                 (max (point) (mark)))
         (save-excursion
-          (let* ((origin
-                  (progn
-                    (back-to-indentation)
-                    (point)))
-                 (indent (current-column))
-                 (start
-                  (progn
-                    (while (and (= (current-column) indent)
-                                (not (looking-at "^[[:space:]]*$"))
-                                (/= (point) (point-min)))
-                      (backward-to-indentation 1))
-                    (unless (= (point) (point-min))
-                      (forward-line 1))
-                    (pos-bol)))
-                 (end
-                  (progn
-                    (goto-char origin)
-                    (while (and (= (current-column) indent)
-                                (not (looking-at "^[[:space:]]*$"))
-                                (/= (point) (point-max)))
-                      (forward-to-indentation 1))
-                    (if (= (point) (point-max))
-                        (point-max)
-                      (pos-bol)))))
+          (let ((indent (current-indentation))
+                (start (pos-bol))
+                (end (pos-bol 2)))
+            (when (mk-block-line-p indent)
+              (while (and (zerop (forward-line -1))
+                          (mk-block-line-p indent))
+                (setq start (point)))
+              (goto-char end)
+              (while (and (not (eobp))
+                          (mk-block-line-p indent))
+                (forward-line 1))
+              (setq end (point)))
             (cons start end))))
     (atomic-change-group
       (let ((original-col (current-column))
