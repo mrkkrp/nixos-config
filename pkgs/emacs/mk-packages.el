@@ -1112,20 +1112,11 @@ The search is performed recursively, including hidden files."
   (("\\.ts\\'" . typescript-ts-mode)
    ("\\.tsx\\'" . tsx-ts-mode)))
 
-(use-package tramp
-  :init
-  (setq tramp-remote-path
-        '("/run/wrappers/bin"
-          "/home/mkarpov/.nix-profile/bin"
-          "/nix/profile/bin"
-          "/home/mkarpov/.local/state/nix/profile/bin"
-          "/etc/profiles/per-user/mkarpov/bin"
-          "/nix/var/nix/profiles/default/bin"
-          "/run/current-system/sw/bin")))
-
 (use-package tramp-sh
   :init
-  (setq tramp-use-connection-share nil))
+  (setq tramp-use-connection-share nil)
+  :config
+  (add-to-list 'tramp-remote-path 'tramp-own-remote-path))
 
 (use-package vertico
   :demand
