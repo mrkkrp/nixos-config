@@ -1079,10 +1079,15 @@ The search is performed recursively, including hidden files."
    sp-highlight-pair-overlay nil
    sp-highlight-wrap-overlay nil
    sp-highlight-wrap-tag-overlay nil)
+  :preface
+  (defun mk-sp-after-add-to-previous-sexp (&rest _)
+    "Normalize spacing before the moved sexp and jump past it."
+    (just-one-space)
+    (sp-forward-sexp))
   :config
   (smartparens-global-mode 1)
-  (advice-add 'sp-add-to-previous-sexp :after (lambda () (just-one-space)))
-  (advice-add 'sp-add-to-previous-sexp :after (lambda () (sp-forward-sexp)))
+  (advice-add 'sp-add-to-previous-sexp
+              :after #'mk-sp-after-add-to-previous-sexp)
   (add-to-list 'sp-no-reindent-after-kill-modes 'haskell-cabal-mode)
   (add-to-list 'sp-no-reindent-after-kill-modes 'haskell-mode)
   :bind
