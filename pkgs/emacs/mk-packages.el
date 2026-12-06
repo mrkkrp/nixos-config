@@ -100,7 +100,7 @@
    avy-style 'at-full)
   :bind
   (:map
-   modalka-mode-map
+   modalka-map
    ("J" . avy-goto-line)))
 
 (use-package char-menu
@@ -778,7 +778,7 @@ Useful when doing screen-sharing."
   :bind
   (("<return>" . modalka-mode)
    :map
-   modalka-mode-map
+   modalka-map
    ("I" . zygospore-toggle-delete-other-windows)
    ("Q" . mk-sort-lines)
    ("X" . mk-open-default-dir))
