@@ -1139,7 +1139,7 @@ The search is performed recursively, including hidden files."
 (use-package whitespace
   :init
   (setq-default
-   whitespace-line-column 80
+   whitespace-line-column nil
    whitespace-style '(face trailing tabs empty lines-tail))
   :hook
   ((gitignore-mode . whitespace-mode)
