@@ -404,11 +404,6 @@ exit."
   :hook
   ((flycheck-mode . flycheck-color-mode-line-mode)))
 
-(use-package flycheck-mmark
-  :after (flycheck)
-  :hook
-  ((flycheck-mode . flycheck-mmark-setup)))
-
 (use-package flyspell
   :preface
   (defun mk-flyspell-correct-previous (&optional words)
