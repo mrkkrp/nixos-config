@@ -795,7 +795,7 @@ Useful when doing screen-sharing."
    (gitignore-mode . modalka-mode)
    (haskell-cabal-mode . modalka-mode)
    (help-mode . modalka-mode)
-   (info-mode . modalka-mode)
+   (Info-mode . modalka-mode)
    (mustache-mode . modalka-mode)
    (prog-mode . modalka-mode)
    (proof-mode . modalka-mode)
