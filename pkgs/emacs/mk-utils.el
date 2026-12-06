@@ -59,7 +59,7 @@ user, then project name, slash separated) immediately under the
 specified directory."
   (cl-sort
    (mapcar (lambda (path)
-             (f-relative path "~/projects"))
+             (f-relative path dir))
            (f-glob "*/*" dir))
    #'string-lessp))
 
