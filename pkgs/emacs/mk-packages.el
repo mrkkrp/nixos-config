@@ -239,9 +239,7 @@ Ignore ALIST and never show the candidate buffer."
 
 (use-package eldoc
   :init
-  (setq eldoc-idle-delay 0.1)
-  :hook
-  ((emacs-lisp-mode . eldoc-mode)))
+  (setq eldoc-idle-delay 0.1))
 
 (use-package electric
   :demand
@@ -265,8 +263,7 @@ Ignore ALIST and never show the candidate buffer."
   ("<next> e v" . eval-buffer)
   ("M-e" . mk-eval-last-sexp)
   :hook
-  ((emacs-lisp-mode . mk-set-sentence-end-double-space)
-   (lisp-interaction-mode . eldoc-mode)))
+  ((emacs-lisp-mode . mk-set-sentence-end-double-space)))
 
 (use-package embark
   :commands (embark-export)
@@ -854,9 +851,7 @@ input method."
 (use-package paren
   :init
   (setq
-   show-paren-delay 0.05)
-  :config
-  (show-paren-mode 1))
+   show-paren-delay 0.05))
 
 (use-package prescient
   :config
