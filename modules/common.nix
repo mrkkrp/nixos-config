@@ -201,10 +201,10 @@
       fd
       fx
       gh
-      ghc
       git
       git-lfs
       google-chrome
+      haskell.compiler.ghc914
       haskellPackages.hlint
       haskellPackages.implicit-hie
       hunspell
