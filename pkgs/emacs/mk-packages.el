@@ -218,9 +218,6 @@
    dired-clean-confirm-killing-deleted-buffers nil
    dired-clean-up-buffers-too t))
 
-(use-package dockerfile-ts-mode
-  :mode "\\(?:Dockerfile\\(?:\\..*\\)?\\|\\.[Dd]ockerfile\\)\\'")
-
 (use-package dumb-jump
   :preface
 
@@ -489,9 +486,6 @@ Useful when doing screen-sharing."
   :bind
   ("<next> g g" . git-link))
 
-(use-package go-ts-mode
-  :mode "\\.go$")
-
 (use-package ispell
   :after (fix-input)
   :init
@@ -596,7 +590,6 @@ Useful when doing screen-sharing."
 
 (use-package js
   :after (mk-text)
-  :mode ("\\.js$" . js-ts-mode)
   :bind
   (:map
    js-ts-mode-map
@@ -972,9 +965,6 @@ The search is performed recursively, including hidden files."
   :bind
   ("<next> g r" . mk-ripgrep))
 
-(use-package rust-ts-mode
-  :mode "\\.rs$")
-
 (use-package scroll-bar
   :demand
   :config
@@ -1107,16 +1097,22 @@ The search is performed recursively, including hidden files."
   :config
   (display-time-mode 1))
 
-(use-package typescript-ts-mode
-  :mode
-  (("\\.ts\\'" . typescript-ts-mode)
-   ("\\.tsx\\'" . tsx-ts-mode)))
-
 (use-package tramp-sh
   :init
   (setq tramp-use-connection-share nil)
   :config
   (add-to-list 'tramp-remote-path 'tramp-own-remote-path))
+
+(use-package treesit
+  :init
+  (setopt
+   treesit-enabled-modes '(dockerfile-ts-mode
+                           go-ts-mode
+                           js-ts-mode
+                           rust-ts-mode
+                           tsx-ts-mode
+                           typescript-ts-mode
+                           yaml-ts-mode)))
 
 (use-package vertico
   :demand
@@ -1191,9 +1187,6 @@ The search is performed recursively, including hidden files."
   :bind
   (("<next> ." . xref-find-definitions)
    ("<next> ," . xref-go-back)))
-
-(use-package yaml-ts-mode
-  :mode "\\.ya?ml\\'")
 
 (use-package zenburn-theme
   :config
