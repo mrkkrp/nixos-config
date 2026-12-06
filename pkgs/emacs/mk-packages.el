@@ -391,8 +391,7 @@ exit."
   :bind
   ("<next> f l" . flycheck-list-errors)
   :hook
-  ((lilypond-mode . flycheck-mode)
-   (gitignore-mode . flycheck-mode)
+  ((gitignore-mode . flycheck-mode)
    (markdown-mode . flycheck-mode)
    (prog-mode . flycheck-mode)
    (proof-mode . flycheck-mode)
@@ -409,9 +408,6 @@ exit."
   :after (flycheck)
   :hook
   ((flycheck-mode . flycheck-mmark-setup)))
-
-(use-package flycheck-lilypond
-  :ensure t)
 
 (use-package flyspell
   :preface
@@ -787,8 +783,7 @@ Useful when doing screen-sharing."
    ("Q" . mk-sort-lines)
    ("X" . mk-open-default-dir))
   :hook
-  ((lilypond-mode . modalka-mode)
-   (compilation-mode . modalka-mode)
+  ((compilation-mode . modalka-mode)
    (conf-toml-mode . modalka-mode)
    (conf-unix-mode . modalka-mode)
    (diff-mode . modalka-mode)
@@ -807,24 +802,6 @@ Useful when doing screen-sharing."
   :demand
   :config
   (mk-highlight-line-mode 1))
-
-(use-package lilypond-mode
-  :ensure t
-  :preface
-  (defun mk-lilypond-mode-hook ()
-    (setq-local standard-indent 2))
-  :mode
-  ("\\.ly\\'"  . lilypond-mode)
-  ("\\.ily\\'" . lilypond-mode)
-  :bind
-  (:map
-   lilypond-mode-map
-   (")" . self-insert-command)
-   (">" . self-insert-command)
-   ("}" . self-insert-command)
-   ("]" . self-insert-command))
-  :hook
-  ((lilypond-mode . mk-lilypond-mode-hook)))
 
 (use-package mk-text
   :demand
