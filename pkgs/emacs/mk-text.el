@@ -16,7 +16,7 @@
     (goto-char point)
     (current-column)))
 
-(defun mk-saturated-occurence (&optional after-space)
+(defun mk-saturated-occurrence (&optional after-space)
   "Return position of first non-white space character after point.
 
 If AFTER-SPACE is not NIL, require at least one space character
@@ -152,12 +152,12 @@ performed."
 
 With prefix argument ARG, align to the next line instead."
   (interactive "P")
-  (let* ((this-edge (mk-column-at (mk-saturated-occurence)))
+  (let* ((this-edge (mk-column-at (mk-saturated-occurrence)))
          (that-edge
           (save-excursion
             (forward-line (if arg 1 -1))
             (move-to-column this-edge)
-            (mk-column-at (mk-saturated-occurence t)))))
+            (mk-column-at (mk-saturated-occurrence t)))))
     (when (> that-edge this-edge)
       (insert-char 32 (- that-edge this-edge))
       (move-to-column that-edge))))
@@ -241,7 +241,7 @@ block."
         (insert text))))))
 
 ;;;###autoload
-(defun mk-remove-from-beginnig-of-lines (&optional arg)
+(defun mk-remove-from-beginning-of-lines (&optional arg)
   "Remove characters from the beginning of lines in a block.
 
 ARG, if given, specifies how many characters to delete.

@@ -19,7 +19,7 @@
   (setq-default ace-link-fallback-function 'mk-ace-link)
   :preface
   (defun mk-ace-link ()
-    "Open a visible link the browser."
+    "Open a visible link in the browser."
     (interactive)
     (require 'org)
     (let* ((links (ace-link--org-collect))
@@ -655,7 +655,7 @@ Useful when doing screen-sharing."
    modalka-cursor-type 'box)
   :preface
   (defun mk-modalka-mode-no-git-commit ()
-    "Enable ‘modalka-mode’ unless get edit git commit message."
+    "Enable ‘modalka-mode’ unless editing a Git commit message."
     (unless (string-equal (buffer-name) "COMMIT_EDITMSG")
       (modalka-mode 1)))
   (defun mk-open-default-dir ()
@@ -795,7 +795,7 @@ Useful when doing screen-sharing."
   ("<next> i i" . mk-increase-indentation)
   ("<next> n n" . mk-narrow-to-region)
   ("<next> n w" . widen)
-  ("<next> r b" . mk-remove-from-beginnig-of-lines)
+  ("<next> r b" . mk-remove-from-beginning-of-lines)
   ("<next> r d" . mk-remove-duplicate-lines)
   ("<next> r e" . mk-remove-from-end-of-lines)
   ("<next> y p" . mk-yank-primary))
