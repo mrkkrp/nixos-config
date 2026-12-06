@@ -19,7 +19,7 @@ let
     pname = "mk-config";
     version = "0.0.0.0";
     src = pkgs.lib.sourceByRegex ./. [
-      "^.*\.el$"
+      "^.*\\.el$"
     ];
     packageRequires = with epkgs; [
       ace-link
