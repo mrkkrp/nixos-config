@@ -364,6 +364,11 @@ exit."
   ("M-u" . fix-word-upcase))
 
 (use-package flycheck
+  :preface
+  (defun mk-flycheck-mode-no-scratch ()
+    "Enable ‘flycheck-mode’ unless in ‘lisp-interaction-mode’."
+    (unless (derived-mode-p 'lisp-interaction-mode)
+      (flycheck-mode 1)))
   :config
   (setq-default
    flycheck-emacs-lisp-initialize-packages t
@@ -387,7 +392,7 @@ exit."
   :hook
   ((gitignore-mode . flycheck-mode)
    (markdown-mode . flycheck-mode)
-   (prog-mode . flycheck-mode)
+   (prog-mode . mk-flycheck-mode-no-scratch)
    (proof-mode . flycheck-mode)
    (yaml-ts-mode . flycheck-mode))
   :custom-face
