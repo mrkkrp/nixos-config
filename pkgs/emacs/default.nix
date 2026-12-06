@@ -49,7 +49,6 @@ let
       magit
       marginalia
       markdown-mode
-      minions
       modalka
       nix-ts-mode
       (nushell-ts-mode epkgs)
