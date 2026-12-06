@@ -1147,6 +1147,27 @@ The search is performed recursively, including hidden files."
    ("<down>" . mk-dired-last-file)
    ("<up>" . mk-dired-first-file)))
 
+(use-package which-key
+  :demand
+  :preface
+  (defun mk-which-key-modalka-translation (key-binding)
+    "Describe the modalka translation in KEY-BINDING by what it invokes."
+    (let* ((name (cdr key-binding))
+           (target (read (base64-decode-string
+                          (car (last (split-string name "-"))))))
+           (command (key-binding target)))
+      (cons (car key-binding)
+            (if (and command
+                     (symbolp command)
+                     (not (eq command 'undefined)))
+                (symbol-name command)
+              (key-description target)))))
+  :config
+  (add-to-list 'which-key-replacement-alist
+               '((nil . "\\`modalka-translation-")
+                 . mk-which-key-modalka-translation))
+  (which-key-mode 1))
+
 (use-package whitespace
   :init
   (setq-default
