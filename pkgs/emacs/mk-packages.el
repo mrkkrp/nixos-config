@@ -553,7 +553,7 @@ Useful when doing screen-sharing."
    haskell-process-type 'cabal-new-repl)
   :preface
   (defun mk-haskell-mode-hook ()
-    (setq-local tab-width 4))
+    (setq-local standard-indent 2))
   (defun mk-haskell-insert-symbol ()
     "Insert one of the Haskell symbols that are difficult to type."
     (interactive)
@@ -643,13 +643,18 @@ Useful when doing screen-sharing."
 (use-package markdown-mode
   :init
   (setq markdown-url-compose-char ?…)
+  :preface
+  (defun mk-markdown-mode-hook ()
+    (setq-local standard-indent 2))
   :bind
   (("<next> m d" . markdown-mode)
    :map
    markdown-mode-map
    ("<return>" . nil)
    ("M-n" . mk-transpose-line-down)
-   ("M-p" . mk-transpose-line-up)))
+   ("M-p" . mk-transpose-line-up))
+  :hook
+  ((markdown-mode . mk-markdown-mode-hook)))
 
 (use-package minibuf-eldef
   :demand
@@ -804,7 +809,7 @@ Useful when doing screen-sharing."
   :ensure t
   :preface
   (defun mk-lilypond-mode-hook ()
-    (setq-local tab-width 2))
+    (setq-local standard-indent 2))
   :mode
   ("\\.ly\\'"  . lilypond-mode)
   ("\\.ily\\'" . lilypond-mode)
@@ -944,13 +949,8 @@ input method."
   :init
   (setq-default
    python-fill-docstring-style 'pep-257-nn)
-  :preface
-  (defun mk-python-mode-hook ()
-    (setq-local tab-width 4))
   :bind
-  ("<next> p y" . python-mode)
-  :hook
-  ((python-mode . mk-python-mode-hook)))
+  ("<next> p y" . python-mode))
 
 (use-package rainbow-delimiters
   :hook

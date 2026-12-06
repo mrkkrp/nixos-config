@@ -318,7 +318,7 @@ block."
 
 ;;;###autoload
 (defun mk-increase-indentation (&optional arg)
-  "Increase indentation in a block by `tab-width'.
+  "Increase indentation in a block by `standard-indent'.
 
 ARG, if given, specifies how many spaces to insert.
 
@@ -327,7 +327,7 @@ block."
   (interactive "P")
   (mk-with-smart-region
    (lambda (start end)
-     (let ((delta (or arg tab-width)))
+     (let ((delta (or arg standard-indent)))
        (mk-for-line
         start
         end
@@ -339,7 +339,7 @@ block."
 
 ;;;###autoload
 (defun mk-decrease-indentation (&optional arg)
-  "Decrease indentation in a block by `tab-width'.
+  "Decrease indentation in a block by `standard-indent'.
 
 ARG, if given, specifies how many spaces to remove.
 
@@ -348,7 +348,7 @@ block."
   (interactive "P")
   (mk-with-smart-region
    (lambda (start end)
-     (let ((delta (or arg tab-width)))
+     (let ((delta (or arg standard-indent)))
        (mk-for-line
         start
         end

@@ -34,7 +34,6 @@
  scroll-step 1
  sentence-end-double-space nil
  shell-file-name "bash"
- tab-width 4
  use-short-answers t
  user-full-name "Mark Karpov"
  user-mail-address "markkarpov92@gmail.com"
