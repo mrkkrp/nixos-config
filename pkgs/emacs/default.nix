@@ -15,6 +15,18 @@ let
       hash = "sha256-QgBHTUsNOiGM9NojEPjBhORDttL8kGwgdvsqRYOVqa4=";
     };
   };
+  # The modalka in nixpkgs predates translations that resolve to the target
+  # command directly (2026-12-14), so build it from upstream instead.
+  modalka = epkgs: epkgs.trivialBuild {
+    pname = "modalka";
+    version = "unstable-2026-12-14";
+    src = pkgs.fetchFromGitHub {
+      owner = "mrkkrp";
+      repo = "modalka";
+      rev = "ba94017acf988a11b8cd391fd10dcea6bbf74952";
+      hash = "sha256-1s/fjDAiqAUEZAqeCJxc8KR7ZnBluvTu/pymCvz77Z0=";
+    };
+  };
   mkConfig = epkgs: epkgs.trivialBuild {
     pname = "mk-config";
     version = "0.0.0.0";
@@ -49,7 +61,7 @@ let
       magit
       marginalia
       markdown-mode
-      modalka
+      (modalka epkgs)
       nix-ts-mode
       (nushell-ts-mode epkgs)
       orderless
