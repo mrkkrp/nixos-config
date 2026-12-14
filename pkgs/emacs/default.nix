@@ -23,8 +23,8 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "mrkkrp";
       repo = "modalka";
-      rev = "ba94017acf988a11b8cd391fd10dcea6bbf74952";
-      hash = "sha256-1s/fjDAiqAUEZAqeCJxc8KR7ZnBluvTu/pymCvz77Z0=";
+      rev = "aa45f8bc9b822767b86bcad81f83f5fb4fc3132e";
+      hash = "sha256-d0NS8O/PXASs94MUj8Q/E2wmuQLgWveuRXR5oI4XsXY=";
     };
   };
   mkConfig = epkgs: epkgs.trivialBuild {
