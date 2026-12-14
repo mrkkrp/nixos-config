@@ -191,6 +191,7 @@
       alsa-utils
       cabal-install
       codespell
+      daggerfall-unity
       darktable
       direnv
       dmidecode

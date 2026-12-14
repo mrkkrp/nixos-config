@@ -5,6 +5,7 @@ let
   emacsTitle = "660c03ad-0f61-438c-9342-957f73cd9b05";
   weztermTitle = "92b2708d-7a7a-41cf-ad6b-69503c4f95bd";
   chromeClass = "^[Gg]oogle-chrome$";
+  daggerfallClass = "^[Dd]aggerfall[Uu]nity[.]x86_64$";
   darktableClass = "^([Oo]rg[.])?[Dd]arktable([.][Dd]arktable)?$";
   emacsClass = "^[Ee]macs$";
   pwsafeClass = "^([Pp]wsafe|PasswordSafe)$";
@@ -20,6 +21,10 @@ let
   screenPlacement = [
     {
       windowClass = chromeClass;
+      screen = externalScreen;
+    }
+    {
+      windowClass = daggerfallClass;
       screen = externalScreen;
     }
     {
