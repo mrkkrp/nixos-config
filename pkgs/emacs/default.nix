@@ -40,7 +40,6 @@ let
       aggressive-indent
       avy
       avy-menu
-      char-menu
       consult
       cyphejor
       dumb-jump

@@ -103,24 +103,6 @@
    modalka-map
    ("J" . avy-goto-line)))
 
-(use-package char-menu
-  :commands (char-menu)
-  :init
-  (setq-default
-   char-menu
-   '("—" "‘’" "“”" "…" "«»"
-     ("Typography"
-      "–" "•" "©" "†" "‡" "°" "·" "§" "№" "★")
-     ("Math"
-      "≈" "≡" "≠" "∞" "×" "±" "∓" "÷" "√" "∇")
-     ("Arrows"
-      "←" "→" "↑" "↓" "⇐" "⇒" "⇑" "⇓")
-     ("Greek"
-      "α" "β" "Δ" "δ" "ε" "ζ" "η" "θ" "λ" "μ" "ν" "ξ"
-      "Ξ" "ο" "π" "ρ" "σ" "τ" "υ" "φ" "χ" "ψ" "ω" "Ω")))
-  :bind
-  ("<next> DEL" . char-menu))
-
 (use-package consult
   :commands (consult-line)
   :bind
@@ -544,15 +526,8 @@ Useful when doing screen-sharing."
   :preface
   (defun mk-haskell-mode-hook ()
     (setq-local standard-indent 2))
-  (defun mk-haskell-insert-symbol ()
-    "Insert one of the Haskell symbols that are difficult to type."
-    (interactive)
-    (char-menu
-     '("<-" "::"  "->"  "=>"  "="
-       "<*" "<$>" "<*>" "<|>" "*>")))
   :bind
-  (("<next> o" . mk-haskell-insert-symbol)
-   :map
+  (:map
    haskell-indentation-mode-map
    ("RET" . nil)
    ("<backtab>" . nil)
