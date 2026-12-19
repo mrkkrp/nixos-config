@@ -39,7 +39,6 @@ let
       ace-window
       aggressive-indent
       avy
-      avy-menu
       consult
       cyphejor
       dumb-jump
