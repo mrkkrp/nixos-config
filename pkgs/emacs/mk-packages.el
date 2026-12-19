@@ -124,20 +124,6 @@
   :bind
   ("<next> t h" . mk-switch-theme))
 
-(use-package cyphejor
-  :init
-  (setq
-   cyphejor-rules
-   '(:downcase
-     ("diff"        "Δ")
-     ("inferior"    "i" :prefix)
-     ("interaction" "i" :prefix)
-     ("interactive" "i" :prefix)
-     ("mode"        "")
-     ("wdired"      "Wd")))
-  :config
-  (cyphejor-mode 1))
-
 (use-package dabbrev
   :commands (dabbrev-expand)
   :bind

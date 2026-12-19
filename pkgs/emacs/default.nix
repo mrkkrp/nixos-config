@@ -40,7 +40,6 @@ let
       aggressive-indent
       avy
       consult
-      cyphejor
       dumb-jump
       embark
       embark-consult
